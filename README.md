@@ -51,7 +51,7 @@ python -m venv .venv          # first time only
 
 Leave this running for everything below. The repository includes a saved model. If you remove it, train a new one using step 3.
 `--host 0.0.0.0` (instead of `127.0.0.1`) is what makes it reachable from a
-second laptop for the two-laptop demo in step 5 — it still works fine for a
+second laptop for the two-laptop demo in step 5, it still works fine for a
 single-laptop demo too. Windows Firewall will likely prompt the first time;
 allow Python on the **Private network** profile.
 
@@ -132,19 +132,19 @@ then restart uvicorn) after training so it picks up the new model.
 
 One laptop signs (Deaf role), the other is a normal Google Meet participant
 (Hearing role); captions/speech flow both ways. Each laptop transcribes its
-*own* person's input at the source — the hearing laptop's mic, the deaf
-laptop's webcam — and the backend relays whatever one produces to the
+*own* person's input at the source, the hearing laptop's mic, the deaf
+laptop's webcam and the backend relays whatever one produces to the
 other over `/ws/session`. (Why not capture Meet's call audio directly on
-one laptop instead of needing the extension on both? Chrome's built-in
+one laptop instead of needing the extension on both? Chrome's built in
 speech recognition can only listen to a live microphone, not a captured
-tab/system-audio stream — this relay approach sidesteps that limitation
+tab/system-audio stream, this relay approach sidesteps that limitation
 using only what's already built.)
 
 **Setup:**
 
 1. Pick one laptop to host the backend (steps 1-3 above, including
    training). Find its LAN IPv4: `ipconfig`, look for the `IPv4 Address`
-   under your active adapter (e.g. `Wi-Fi`) — something like
+   under your active adapter (e.g. `Wi-Fi`) something like
    `192.168.1.23`. Both laptops must be on the **same WiFi network**.
 2. Copy the `extension/` folder to the second laptop (USB drive, shared
    folder, etc.) — it doesn't need `backend/`, `data/`, `models/`, or
@@ -154,10 +154,10 @@ using only what's already built.)
    (e.g. `192.168.1.23:8000`).
 4. Set roles: Deaf on the signer's laptop, Hearing on the other. Click
    Start on both, join the same Google Meet call from both (or just have
-   the Meet tab focused on each — the extension overlays onto whichever
+   the Meet tab focused on each, the extension overlays onto whichever
    tab is currently active).
 5. Sign a phrase on the Deaf laptop → the Hearing laptop speaks it (through
-   its own speakers — the hearing person is sitting right there, so this
+   its own speakers, the hearing person is sitting right there, so this
    doesn't need to be injected into Meet's outgoing audio) and shows it as
    a caption overlay. Speak on the Hearing laptop → the Deaf laptop
    overlays the transcribed caption on its Meet tab.
@@ -173,15 +173,15 @@ and hasn't changed, and check Windows Firewall didn't block the host's
   anything else will be misclassified as one of them (there's no
   reject/"unknown" class).
 - Speech-to-caption uses the browser's Web Speech API directly with no
-  translation step — it transcribes whatever language you tell it to
+  translation step, it transcribes whatever language you tell it to
   listen for, it doesn't translate between languages.
-- The two-laptop relay (`/ws/session`) is one unauthenticated global room —
+- The two-laptop relay (`/ws/session`) is one unauthenticated global room,
   fine for a private demo on one WiFi network, not something to expose
-  beyond that. It also means the real-product end-state (hearing side
-  needs no extension at all) isn't what this demo build does — see the
-  two-laptop section above for why.
+  beyond that. It also means the real product end state (hearing side
+  needs no extension at all) isn't what this demo build does, see the
+  two laptop section above for why.
 - The extension captures the local webcam/microphone via its own panel
-  window rather than injecting capture code into arbitrary pages — this
-  sidesteps MV3 content-script CSP/permission issues and is more reliable
+  window rather than injecting capture code into arbitrary pages, this
+  sidesteps MV3 content script CSP/permission issues and is more reliable
   for a live demo. The recognized captions can still be relayed onto the
   active tab for the "overlay on the call" effect.
